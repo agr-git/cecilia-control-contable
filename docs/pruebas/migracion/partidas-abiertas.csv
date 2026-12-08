@@ -1,0 +1,8 @@
+# Exportación de prueba, ficticia: no son datos de ninguna empresa. La escribe pnpm migracion:exportar (R43) con las columnas de R23.
+tercero_nit;tercero_nombre;tipo_documento;prefijo;numero;documento_externo;fecha;vencimiento;centro_costo;saldo
+900100001;Carnes La Pradera S.A.S.;FC;;1289;LP-990;10/09/2026;10/10/2026;CC-01;19138000,00
+900100007;Bebidas del Eje S.A.S.;FC;;1291;BE-992;20/09/2026;20/10/2026;CC-01;19429000,00
+900100001;Carnes La Pradera S.A.S.;FC;;1292;LP-950;10/09/2026;10/10/2026;CC-02;11200800,00
+900100007;Bebidas del Eje S.A.S.;FC;;1294;BE-952;20/09/2026;20/10/2026;CC-02;22852800,00
+900100001;Carnes La Pradera S.A.S.;FC;;1295;LP-930;10/09/2026;10/10/2026;CC-03;9515750,00
+900100007;Bebidas del Eje S.A.S.;FC;;1297;BE-932;20/09/2026;20/10/2026;CC-03;6845900,00

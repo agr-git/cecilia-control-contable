@@ -1,0 +1,49 @@
+# Secretos: nunca entran al repositorio
+.env
+.env.*
+!.env.example
+
+# Dependencias y compilación
+node_modules/
+.next/
+.next-compilada/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/
+
+# Grabaciones y exportaciones
+grabaciones/
+exportaciones/
+*.mp4
+*.mov
+*.webm
+
+# Pruebas de navegador
+playwright-report/
+test-results/
+
+# Sistema y editor
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# Ajustes locales de Claude Code
+.claude/settings.local.json
+
+# Bitácoras del modo noche y de las sesiones de día
+.noche/
+.dia/
+
+# Varios de Next.js y pnpm
+.pnp
+.pnp.*
+*.pem
+.vercel
+.pnpm-debug.log*

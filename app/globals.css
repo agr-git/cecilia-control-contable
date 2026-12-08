@@ -1,0 +1,415 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Dirección C · Foco (DESIGN.md). Tokens de shadcn/ui en pares superficie y foreground, en oklch. Los estados del
+   dominio (warning, success, sugerido, revisar y el fondo de destructive) se agregan como dice la guía de temas de
+   shadcn: la variable en :root y su color en @theme inline. Los valores hex de DESIGN.md están en el comentario. */
+/* La familia va en un @theme normal: así queda como variable en :root y el html la hereda (en «inline» no se emite). */
+@theme {
+  /* Opción B (01/12/2026): Figtree en el texto y Bricolage Grotesque en los títulos y las cifras grandes. */
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-marca: var(--marca);
+  --color-marca-foreground: var(--marca-foreground);
+  --color-marca-tinte: var(--marca-tinte);
+  --color-marca-tinte-2: var(--marca-tinte-2);
+  --color-marca-borde: var(--marca-borde);
+  --color-marca-activa: var(--marca-activa);
+  --color-marca-texto: var(--marca-texto);
+  --color-marca-seccion: var(--marca-seccion);
+  --color-toca: var(--toca);
+  --color-toca-foreground: var(--toca-foreground);
+  --color-toca-border: var(--toca-border);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-surface: var(--destructive-surface);
+  --color-destructive-border: var(--destructive-border);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-border: var(--warning-border);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-border: var(--success-border);
+  --color-sugerido: var(--sugerido);
+  --color-sugerido-foreground: var(--sugerido-foreground);
+  --color-sugerido-border: var(--sugerido-border);
+  --color-revisar: var(--revisar);
+  --color-revisar-foreground: var(--revisar-foreground);
+  --color-revisar-border: var(--revisar-border);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: 9999px;
+  /* Opción B: las tarjetas con sombra suave teñida de mora; el bloque «en foco» un poco más alto. */
+  --shadow-tarjeta: 0 1px 2px rgb(44 20 48 / 0.06), 0 12px 26px -16px rgb(44 20 48 / 0.3);
+  --shadow-foco: 0 1px 2px rgb(44 20 48 / 0.08), 0 16px 32px -14px rgb(44 20 48 / 0.38);
+  --shadow-boton: 0 6px 14px -6px rgb(142 42 110 / 0.55);
+}
+
+:root {
+  /* Opción B «Mora y mango» (aprobada por Alejo el 01/12/2026). Los pares medidos están en tests/color.test.ts. */
+  --background: oklch(1 0 0); /* #FFFFFF fondo */
+  --foreground: #251627; /* texto: 15,43:1 sobre el fondo de la aplicación */
+  --card: oklch(1 0 0);
+  --card-foreground: #251627;
+  --popover: oklch(1 0 0);
+  --popover-foreground: #251627;
+  --primary: #8e2a6e; /* mora: 7,76:1 con blanco */
+  --primary-claro: #9d317a; /* el botón principal va en degradado de este (6,66:1 con blanco)… */
+  --primary-oscuro: #7d2361; /* …a este (9,19:1) */
+  --primary-degradado: linear-gradient(180deg, var(--primary-claro), var(--primary-oscuro));
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.955 0 0); /* #F0F0F0 fondo de control */
+  --secondary-foreground: #251627;
+  --muted: oklch(0.955 0 0);
+  --muted-foreground: #6a5a6c; /* texto tenue: 6,38:1 sobre blanco; 5,73:1 sobre el fondo */
+  --accent: oklch(0.955 0 0);
+  --accent-foreground: #251627;
+  --destructive: oklch(0.541 0.192 25.1); /* #C62A2F problema: 4,85:1 sobre su fondo */
+  --destructive-surface: oklch(0.955 0.021 13.9); /* #FEEBEC */
+  --destructive-border: oklch(0.857 0.074 17.7); /* #FDBDBE */
+  --warning: oklch(0.97 0.068 100.4); /* #FFF7C2 atención */
+  --warning-foreground: oklch(0.525 0.12 62.7); /* #9A5800: 5,13:1 */
+  --warning-border: oklch(0.88 0.123 93.4); /* #F3D673 */
+  --success: oklch(0.958 0.022 155.9); /* #E6F6EB bien */
+  --success-foreground: oklch(0.499 0.1 161); /* #1D7450: 5,11:1 */
+  --success-border: oklch(0.856 0.064 158.2); /* #ADDDC0 */
+  /* «Sugerido» quedaría casi igual al mora del principal: pasa al petróleo de antes [S]. */
+  --sugerido: #e9f7fb; /* lo propuso el modelo */
+  --sugerido-foreground: #0d5361; /* 7,90:1 sobre su fondo */
+  --sugerido-border: #aad3dd;
+  /* «Por revisar» se queda en índigo: es un estado, ya no el color principal [S]. */
+  --revisar: #f0f1fe;
+  --revisar-foreground: #5753c6; /* 5,41:1 */
+  --revisar-border: #c6c8f7;
+  /* «Te toca a ti»: degradado a 135° de --toca a --toca-fin, con su borde y su texto. */
+  --toca: #fcf0f8;
+  --toca-fin: #f5dfee;
+  --toca-degradado: linear-gradient(135deg, var(--toca), var(--toca-fin));
+  --toca-border: #e5bdd7;
+  --toca-foreground: #7a215e; /* 7,56:1 sobre el tono oscuro */
+  --border: #e8dce6; /* separa sin pesar */
+  --input: oklch(0.643 0 0); /* #8D8D8D borde de campo: 3,32:1 */
+  --ring: #8e2a6e; /* foco en el mora: 6,97:1 sobre el fondo */
+  --radius: 0.75rem; /* 12 px */
+  /* Marca (decisión 0008, DR-12; opción B del 01/12/2026): mora, solo en la estructura: la barra y el cajón, la
+     identidad del ingreso, el título y la franja de cada bloque, y el fondo de la aplicación. Nunca en un estado, un
+     botón, por módulo, por sede ni en un gráfico. Los pares medidos están en tests/color.test.ts. */
+  --marca: #48234d; /* tono claro de la barra (el peor caso para el texto claro): 12,94:1 con blanco */
+  --marca-fin: #2c1430; /* tono oscuro de la barra: 16,80:1 con blanco */
+  --marca-degradado: linear-gradient(180deg, var(--marca), var(--marca-fin));
+  --marca-foreground: #ffffff;
+  --marca-tinte: #f7f1f6; /* fondo de la aplicación: el texto, 15,43:1; el tenue, 5,73:1 */
+  --marca-tinte-2: #efe3ec; /* franja del título de bloque [S]: el mora encima, 10,39:1 */
+  --marca-borde: #e5bdd7; /* borde de bloque: decorativo, no lleva significado */
+  --marca-activa: rgb(255 255 255 / 0.14); /* entrada activa: blanco al 14 %; 1,53:1 contra la barra, por eso lleva raya */
+  --marca-texto: #f8edf7; /* texto del menú sobre la barra: 11,37:1 */
+  --marca-seccion: #d5b6d5; /* títulos de sección del menú: 7,07:1 */
+  --marca-chispa: #f5a524; /* mango: la raya de 3 px de la entrada activa (4,13:1 contra ella) */
+  /* La barra y el cajón son superficie de marca: texto y foco blancos, raya en mango. */
+  --sidebar: var(--marca);
+  --sidebar-foreground: var(--marca-texto);
+  --sidebar-primary: var(--marca-chispa); /* la raya de la entrada activa y la cuenta de pendientes */
+  --sidebar-primary-foreground: var(--marca);
+  --sidebar-accent: var(--marca-activa);
+  --sidebar-accent-foreground: var(--marca-foreground);
+  --sidebar-border: var(--marca-activa);
+  --sidebar-ring: var(--marca-foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  /* El fondo de la aplicación es el tinte de marca; los bloques, los campos y la cima van en blanco encima. */
+  body {
+    @apply bg-marca-tinte text-foreground;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  html {
+    @apply font-sans;
+    /* Las barras fijas de abajo no tapan lo que recibe el foco (WIG: «sticky/fixed elements never cover focus»). */
+    scroll-padding-bottom: 12rem;
+    /* R21: la cima fija (h-14) también tapa el foco en el teléfono. */
+    scroll-padding-top: 4.5rem;
+  }
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-top: 4.5rem;
+      scroll-padding-bottom: 7rem;
+    }
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  /* Opción B: los títulos en Bricolage Grotesque, 700 (es el único peso que se carga), con −0,02em. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: var(--toca-fin);
+    color: var(--foreground);
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* Cifras que se comparan (WIG). */
+  .cifra,
+  td,
+  th {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Opción B: una cifra grande y suelta (las ventas de una sede, el total de un documento) va en la familia de los
+     títulos. Las cifras en columna siguen en Figtree con números tabulares, para que no se desalineen. */
+  .cifra-grande {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+  /* La barra, el cajón y la identidad del ingreso llevan el degradado vertical de la marca encima de su color. */
+  [data-superficie="marca"] {
+    background-image: var(--marca-degradado);
+  }
+  /* Opción B: los bloques blancos llevan sombra suave, desde un solo lugar (el bloque de shadcn y los hechos a mano
+     con «rounded-xl … bg-card»). Una sombra puesta en el bloque (shadow-foco) gana: las utilidades van después. */
+  [data-slot="card"],
+  .bg-card.rounded-xl {
+    box-shadow: var(--shadow-tarjeta);
+  }
+}
+
+/* «Te toca a ti»: el color de fondo es el tono claro y el degradado va encima. */
+@utility fondo-toca {
+  background-color: var(--toca);
+  background-image: var(--toca-degradado);
+}
+
+/* R55 · El interruptor de una fila de Ajustes (la nómina del contador; maqueta, 00-estilos.css). Una casilla nativa
+   con role="switch": funciona sin JavaScript. Apagado en el gris del texto secundario (más de 3:1 sobre blanco, WCAG
+   1.4.11) y encendido en el color de acción. */
+@layer components {
+  .interruptor {
+    appearance: none;
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 26px;
+    margin: 0;
+    border-radius: 999px;
+    background: var(--muted-foreground);
+    cursor: pointer;
+    transition: background-color 150ms ease-out;
+  }
+  .interruptor::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--card);
+    transition: transform 150ms ease-out;
+  }
+  .interruptor:checked {
+    background: var(--primary);
+  }
+  .interruptor:checked::after {
+    transform: translateX(18px);
+  }
+  /* Más área de toque (44 px de alto) sin cambiar lo que se ve. */
+  .interruptor::before {
+    content: "";
+    position: absolute;
+    inset: -9px -4px;
+  }
+  @media (forced-colors: active) {
+    .interruptor {
+      border: 1px solid CanvasText;
+    }
+    .interruptor:checked {
+      background: Highlight;
+    }
+    .interruptor::after {
+      background: CanvasText;
+    }
+  }
+  .interruptor:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .interruptor,
+    .interruptor::after {
+      transition: none;
+    }
+  }
+}
+
+/* Foco único de 2 px en el acento, 6,07:1 sobre blanco (WCAG 1.4.11 y 2.4.7). Va fuera de las capas de Tailwind
+   para ganarle a `outline-none` de los componentes. */
+/* El anillo de un campo con error se conserva mientras se corrige. */
+:is(a, button, input, select, textarea, summary, [tabindex]):not([aria-invalid="true"], .sr-only):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* R14: un campo con error también muestra el foco, de 2 px en el rojo de error (el anillo rosado de shadcn queda bajo
+   3:1). Se conserva su anillo de error. */
+:is(input, select, textarea)[aria-invalid="true"]:focus-visible {
+  outline: 2px solid var(--destructive);
+  outline-offset: 2px;
+}
+
+/* Sobre una superficie de marca (la barra, el cajón, la identidad del ingreso) el foco es blanco: el índigo daría
+   1,42:1 (DR-12). Un panel claro dentro de ella (Ajustes) vuelve al índigo. Misma especificidad, el orden decide. */
+[data-superficie="marca"] :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--sidebar-ring);
+}
+[data-superficie="clara"] :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--ring);
+}
+
+/* Un campo de archivo oculto detrás de su etiqueta: el foco se dibuja en la etiqueta. */
+label:has(> input.sr-only:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Respuesta al toque, ya que el resaltado del navegador va transparente. */
+:is(a, button, summary, label):active {
+  opacity: 0.85;
+}
+
+.zona-segura-abajo {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aparece {
+    animation: aparece 180ms ease-out;
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* R37: «¿De día o de noche?» solo con las horas extra y el recargo dominical; el recargo nocturno siempre es de noche y
+   los días no la llevan. Sin JavaScript: el formulario lo sabe por el tipo marcado. */
+form:has(input[name="tipo"]:checked):not(:has(input[name="tipo"][value="horas_extra"]:checked, input[name="tipo"][value="recargo_dominical"]:checked)) .solo-con-horas {
+  display: none;
+}
+
+/* R62 · Novedades limpias: «No escribas el diagnóstico» solo con la incapacidad marcada, y la etiqueta de cuánto dice
+   horas o días según lo que pasó (nucleo/ayuda-limpia.ts, etiquetaDeCuanto). Sin JavaScript también: lo decide el tipo
+   marcado. Sin tipo marcado, «¿Cuántas horas o días?». */
+form:not(:has(input[name="tipo"][value="incapacidad"]:checked)) .solo-con-incapacidad,
+.cuanto-horas,
+.cuanto-dias,
+form:has(input[name="tipo"]:checked) .cuanto-sin-tipo {
+  display: none;
+}
+form:has(input[name="tipo"]:is([value="horas_extra"], [value="recargo_nocturno"], [value="recargo_dominical"]):checked) .cuanto-horas,
+form:has(input[name="tipo"]:is([value="incapacidad"], [value="ausencia"], [value="vacaciones"]):checked) .cuanto-dias {
+  display: inline;
+}
+
+/* R44 · La hoja de impresión: «Imprimir o guardar como PDF» y `pnpm manual` (page.pdf) dan un A4 limpio, sin la
+   barra, la cima ni los botones (cada uno lleva `print:hidden`). El fondo va en blanco y las capturas a la medida. */
+@page {
+  size: A4;
+  margin: 16mm 14mm 18mm;
+}
+@media print {
+  html,
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+  /* En papel, el texto de lectura a 11 pt. */
+  .manual :is(p, li, dd, dt) {
+    font-size: 1rem;
+  }
+  .manual footer :is(p, li) {
+    font-size: 0.875rem;
+  }
+  .manual h2 {
+    break-after: avoid;
+  }
+  .manual :is(li, figure, .tarea, .caso) {
+    break-inside: avoid;
+  }
+  .manual .parte {
+    break-before: page;
+  }
+  /* R62: en pantalla, cada parte del manual va plegada; en papel, todas abiertas y sin la flecha, como antes. */
+  .manual details::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+  .manual details > summary :is(svg, span) {
+    display: none;
+  }
+  .manual details {
+    border: 0;
+  }
+  .manual img {
+    max-width: 100%;
+    height: auto;
+  }
+  .manual a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
